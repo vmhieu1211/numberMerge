@@ -1,0 +1,20 @@
+{
+    "name":  "number-merge",
+    "private":  true,
+    "version":  "0.0.0",
+    "type":  "module",
+    "scripts":  {
+                    "dev":  "vite",
+                    "typecheck":  "tsc --noEmit",
+                    "test":  "vitest",
+                    "build":  "tsc \u0026\u0026 vite build",
+                    "preview":  "vite preview",
+                    "format":  "prettier --write ."
+                },
+    "devDependencies":  {
+                            "prettier":  "^3.10.3",
+                            "typescript":  "~7.1.2",
+                            "vite":  "^8.4.5",
+                            "vitest":  "^5.1.2"
+                        }
+}
