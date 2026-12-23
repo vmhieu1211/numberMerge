@@ -1,16 +1,50 @@
 <!doctype html>
 <html lang="vi">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/webp" href="/favicon.webp" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>2048</title>
-  </head>
-  <body>
-    <h1>
-      <img class="logo" src="/images/ui/logo.webp" width="365" height="185" alt="2048 Number Merge" />
-    </h1>
-    <div id="app"></div>
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@700&display=swap" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2048</title>
+</head>
+
+<body data-status="menu">
+  <svg style="display: none">
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" /></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" /></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" /></symbol>
+    <symbol id="i-restart" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7L20 8.5M20 3.5v5h-5" /></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12" /></symbol>
+    <symbol id="i-muted" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6" /></symbol>
+  </svg>
+  <div class="panel">
+    <h1>2048</h1>
+    <p class="about wide">Ghép các ô giống nhau để đạt 2048. Mỗi ván được hoàn tác một lần.</p>
+    <div class="scores">
+      <p class="card">Điểm <b id="score">0</b></p>
+      <p class="card">Kỷ lục <b id="best">0</b></p>
+      <p class="card">Thời gian <b id="time">00:00</b></p>
+    </div>
+    <div class="actions">
+      <button id="undo" aria-label="Hoàn tác" title="Hoàn tác"><svg><use href="#i-undo" /></svg><span class="wide">Hoàn tác</span></button>
+      <button id="pause" aria-label="Dừng" title="Dừng"><svg><use href="#i-pause" /></svg></button>
+      <button id="restart" aria-label="Ván mới" title="Ván mới"><svg><use href="#i-restart" /></svg><span class="wide">Ván mới</span></button>
+      <button id="mute" aria-label="Tắt tiếng" title="Tắt tiếng" aria-pressed="false"><svg><use href="#i-sound" /></svg></button>
+    </div>
+    <div class="card wide">Tiến trình ô số <div id="progress" class="progress"></div></div>
+  </div>
+  <div class="play">
+    <div class="stage">
+      <div id="board" class="board"></div>
+      <div id="screen" class="screen">
+        <h2 id="title"></h2>
+        <button id="action" aria-describedby="title"><svg><use /></svg></button>
+      </div>
+    </div>
+    <p class="hint wide"><span>Phím mũi tên hoặc W A S D để di chuyển</span> <span>Nước đi: <b id="moves">0</b></span></p>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
 </html>
