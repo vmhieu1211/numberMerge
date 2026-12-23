@@ -227,13 +227,12 @@ p {
 
 .scores {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
 }
 
 .card {
-  min-width: 104px;
-  padding: 8px 16px;
+  padding: 8px 10px;
   border-radius: 16px;
   background: #fffdf9;
   box-shadow: 0 4px 12px -4px #33251e1f;
@@ -310,7 +309,7 @@ p {
   }
 
   .card b {
-    font-size: 26px;
+    font-size: 22px;
   }
 
   .actions button:not(#pause, #mute) {

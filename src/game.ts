@@ -14,7 +14,7 @@ export class GameController {
   private past: GameState[] = [];
   private undoUsed = false;
   get moves() {
-    return this.past.length; 
+    return this.past.length;
   }
   get canUndo() {
     return (

@@ -22,7 +22,7 @@ export function getMotions(before: Grid, after: Grid, dir: Direction) {
         return;
       }
       const merged = now[cell] !== old[cells[from[k]!]!];
-      if (merged) k++; 
+      if (merged) k++;
       motions[cell] = {
         kind: merged ? 'merge' : 'slide',
         distance: from[k]! - i,

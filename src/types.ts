@@ -1,4 +1,4 @@
-export type Grid = readonly (readonly number[])[]; 
+export type Grid = readonly (readonly number[])[];
 export type Direction = 'up' | 'down' | 'left' | 'right';
 
 export type Status = 'menu' | 'playing' | 'paused' | 'over' | 'won';

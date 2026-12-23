@@ -14,25 +14,25 @@
 
 [src/types.ts](../src/types.ts) chỉ có kiểu, không có hàm.
 
-| Kiểu | Ý nghĩa |
-|---|---|
-| `Grid` | Mảng hai chiều các số, đọc theo `grid[hàng][cột]`. `0` là ô trống. `readonly` nên không sửa tại chỗ được, muốn đổi phải tạo bàn mới. |
-| `Direction` | `'up' \| 'down' \| 'left' \| 'right'` |
-| `Status` | Màn đang hiện: `menu`, `playing`, `paused`, `over` (thua), `won` (vừa đạt 2048) |
-| `GameState` | `status` + `grid` + `score`: đủ để vẽ lại ván chơi |
-| `Command` | Mọi việc người chơi có thể yêu cầu. Riêng `move` kèm thêm `dir`. |
+| Kiểu        | Ý nghĩa                                                                                                                              |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `Grid`      | Mảng hai chiều các số, đọc theo `grid[hàng][cột]`. `0` là ô trống. `readonly` nên không sửa tại chỗ được, muốn đổi phải tạo bàn mới. |
+| `Direction` | `'up' \| 'down' \| 'left' \| 'right'`                                                                                                |
+| `Status`    | Màn đang hiện: `menu`, `playing`, `paused`, `over` (thua), `won` (vừa đạt 2048)                                                      |
+| `GameState` | `status` + `grid` + `score`: đủ để vẽ lại ván chơi                                                                                   |
+| `Command`   | Mọi việc người chơi có thể yêu cầu. Riêng `move` kèm thêm `dir`.                                                                     |
 
 ## config.ts
 
 [src/config.ts](../src/config.ts) chỉ có hằng số.
 
-| Hằng số | Giá trị | Dùng để |
-|---|---|---|
-| `BOARD_SIZE` | 4 | Số hàng và số cột |
-| `WIN_VALUE` | 2048 | Số cần đạt để thắng |
-| `SPAWN_TWO_CHANCE` | 0.9 | Xác suất ô mới là 2, còn lại là 4 |
-| `MIN_SWIPE` | 30 | Vuốt ngắn hơn số px này thì bỏ qua |
-| `SOUND_VOLUME` | 0.5 | Âm lượng, từ 0 đến 1 |
+| Hằng số            | Giá trị | Dùng để                            |
+| ------------------ | ------- | ---------------------------------- |
+| `BOARD_SIZE`       | 4       | Số hàng và số cột                  |
+| `WIN_VALUE`        | 2048    | Số cần đạt để thắng                |
+| `SPAWN_TWO_CHANCE` | 0.9     | Xác suất ô mới là 2, còn lại là 4  |
+| `MIN_SWIPE`        | 30      | Vuốt ngắn hơn số px này thì bỏ qua |
+| `SOUND_VOLUME`     | 0.5     | Âm lượng, từ 0 đến 1               |
 
 ## grid.ts
 
@@ -48,11 +48,11 @@ Trượt và ghép **một hàng** sang trái. Trả về `{ row, score }`.
 
 Nhờ `i++`, ô vừa ghép không bị ghép thêm lần nữa trong cùng lượt.
 
-| Vào | Ra | Điểm |
-|---|---|---|
-| `2 0 0 2` | `4 0 0 0` | 4 |
-| `2 2 2 2` | `4 4 0 0` | 8 |
-| `2 2 4 0` | `4 4 0 0` | 4 |
+| Vào       | Ra        | Điểm |
+| --------- | --------- | ---- |
+| `2 0 0 2` | `4 0 0 0` | 4    |
+| `2 2 2 2` | `4 4 0 0` | 8    |
+| `2 2 4 0` | `4 4 0 0` | 4    |
 
 ### `flip(g)`
 
@@ -68,12 +68,12 @@ Nhờ `i++`, ô vừa ghép không bị ghép thêm lần nữa trong cùng lư�
 
 Hàm này biến mọi hướng thành "sang trái", gọi `slideLeft`, rồi biến ngược lại:
 
-| Hướng | Trước khi trượt |
-|---|---|
-| `left` | không làm gì |
-| `right` | `flip` |
-| `up` | `transpose` |
-| `down` | `transpose` rồi `flip` |
+| Hướng   | Trước khi trượt        |
+| ------- | ---------------------- |
+| `left`  | không làm gì           |
+| `right` | `flip`                 |
+| `up`    | `transpose`            |
+| `down`  | `transpose` rồi `flip` |
 
 Sau khi trượt thì hoàn lại theo thứ tự ngược: `flip` trước, `transpose` sau.
 
@@ -110,12 +110,12 @@ Ví dụ `down`:
 
 ### Dữ liệu
 
-| Tên | Ý nghĩa |
-|---|---|
-| `empty` | Bàn toàn số 0, dùng làm điểm xuất phát |
-| `state` | Trạng thái hiện tại. Mỗi lần đổi là gán object mới, không sửa object cũ. |
-| `past` | Các state trước mỗi nước đi, mới nhất ở cuối |
-| `undoUsed` | Ván này đã hoàn tác chưa |
+| Tên        | Ý nghĩa                                                                  |
+| ---------- | ------------------------------------------------------------------------ |
+| `empty`    | Bàn toàn số 0, dùng làm điểm xuất phát                                   |
+| `state`    | Trạng thái hiện tại. Mỗi lần đổi là gán object mới, không sửa object cũ. |
+| `past`     | Các state trước mỗi nước đi, mới nhất ở cuối                             |
+| `undoUsed` | Ván này đã hoàn tác chưa                                                 |
 
 ### `get moves()`
 
@@ -129,13 +129,13 @@ Hoàn tác được khi đủ ba điều kiện: không đang tạm dừng, ván
 
 Cửa vào duy nhất. Lệnh không hợp lệ ở trạng thái hiện tại thì bị bỏ qua và `state` vẫn là **đúng object cũ**. `main.ts` dựa vào điều này để biết có gì thay đổi không.
 
-| Lệnh | Chạy khi | Kết quả |
-|---|---|---|
-| `move` | `playing` | Gọi `move(dir)` bên dưới |
-| `pause` | `playing` | Sang `paused` |
-| `resume` | `paused` hoặc `won` | Sang `playing`, hoặc `over` nếu hết nước đi |
-| `restart` | luôn luôn | Xóa lịch sử, cho hoàn tác lại, tạo bàn mới có 2 ô |
-| `undo` | `canUndo` | Lấy lại state trước, đánh dấu đã dùng |
+| Lệnh      | Chạy khi            | Kết quả                                           |
+| --------- | ------------------- | ------------------------------------------------- |
+| `move`    | `playing`           | Gọi `move(dir)` bên dưới                          |
+| `pause`   | `playing`           | Sang `paused`                                     |
+| `resume`  | `paused` hoặc `won` | Sang `playing`, hoặc `over` nếu hết nước đi       |
+| `restart` | luôn luôn           | Xóa lịch sử, cho hoàn tác lại, tạo bàn mới có 2 ô |
+| `undo`    | `canUndo`           | Lấy lại state trước, đánh dấu đã dùng             |
 
 `resume` phải kiểm tra `canMove` vì bàn có thể đã kẹt đúng lúc đạt 2048.
 
@@ -175,12 +175,12 @@ Với mỗi hàng (đi ngang) hoặc cột (đi dọc):
 
 Ví dụ đi trái, `0 2 0 4` thành `2 4 0 2`:
 
-| Vị trí | Số | Kết quả |
-|---|---|---|
-| 0 | 2 | trượt 1 ô (từ vị trí 1) |
-| 1 | 4 | trượt 2 ô (từ vị trí 3) |
-| 2 | trống | `undefined` |
-| 3 | 2 | ô mới |
+| Vị trí | Số    | Kết quả                 |
+| ------ | ----- | ----------------------- |
+| 0      | 2     | trượt 1 ô (từ vị trí 1) |
+| 1      | 4     | trượt 2 ô (từ vị trí 3) |
+| 2      | trống | `undefined`             |
+| 3      | 2     | ô mới                   |
 
 Khi ghép, `distance` tính theo ô ở **xa hơn** trong hai ô, nên trên màn hình chỉ thấy ô đó chạy vào.
 
@@ -205,12 +205,12 @@ Tua về đầu rồi phát. Nhờ tua, đi liên tiếp thật nhanh vẫn nghe
 
 ### Bảng dữ liệu
 
-| Tên | Ý nghĩa |
-|---|---|
-| `keys` | Phím nào ra lệnh nào |
+| Tên     | Ý nghĩa                                                                                                                             |
+| ------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `keys`  | Phím nào ra lệnh nào                                                                                                                |
 | `views` | Tiêu đề, nút, icon và lệnh của từng màn phủ (`menu`, `paused`, `won`, `over`). Thêm `Status` mới mà quên thêm ở đây sẽ lỗi compile. |
-| `steps` | Các mốc 2, 4, 8, … 2048 cho thanh tiến trình |
-| `back` | Hướng ngược với nước đi, để tính vị trí xuất phát của ô |
+| `steps` | Các mốc 2, 4, 8, … 2048 cho thanh tiến trình                                                                                        |
+| `back`  | Hướng ngược với nước đi, để tính vị trí xuất phát của ô                                                                             |
 
 ### `loadBest()`
 
@@ -228,12 +228,12 @@ Tạo HTML thanh tiến trình. Mốc lớn hơn `max` (ô lớn nhất đang c�
 
 Tạo HTML một ô. Ô trống chỉ có nền. Ô có số kèm thông tin cho CSS:
 
-| Gửi sang CSS | Dùng để |
-|---|---|
-| class `slide` / `merge` / `new` | Chọn animation |
-| `data-value` | Chọn màu |
-| `--len` | Số càng nhiều chữ số thì chữ càng nhỏ |
-| `--dx`, `--dy` | Ô bắt đầu chạy từ cách đây bao nhiêu ô |
+| Gửi sang CSS                    | Dùng để                                |
+| ------------------------------- | -------------------------------------- |
+| class `slide` / `merge` / `new` | Chọn animation                         |
+| `data-value`                    | Chọn màu                               |
+| `--len`                         | Số càng nhiều chữ số thì chữ càng nhỏ  |
+| `--dx`, `--dy`                  | Ô bắt đầu chạy từ cách đây bao nhiêu ô |
 
 Ví dụ ô đi trái 2 ô có `--dx: 2`: animation bắt đầu ở bên phải 2 ô rồi chạy về chỗ.
 
@@ -253,14 +253,14 @@ Không truyền `motions` thì các ô hiện ngay, không animation.
 
 Chọn tiếng, theo thứ tự ưu tiên:
 
-| Trường hợp | Tiếng |
-|---|---|
-| Ván mới | `start` |
-| Dừng, tiếp tục, hoàn tác | `click` |
-| Đi và thắng | `win` |
-| Đi và thua | `lose` |
+| Trường hợp                | Tiếng   |
+| ------------------------- | ------- |
+| Ván mới                   | `start` |
+| Dừng, tiếp tục, hoàn tác  | `click` |
+| Đi và thắng               | `win`   |
+| Đi và thua                | `lose`  |
 | Đi và điểm tăng (có ghép) | `merge` |
-| Đi bình thường | `move` |
+| Đi bình thường            | `move`  |
 
 ### `dispatch(cmd)`
 
@@ -291,25 +291,25 @@ Hai dòng cuối file truyền `BOARD_SIZE` cho CSS và vẽ lần đầu (màn 
 
 [src/style.css](../src/style.css) không có hàm, nhưng có vài chỗ gắn chặt với code:
 
-| Chỗ | Việc |
-|---|---|
-| `[data-status=…]` | Đổi bố cục theo trạng thái do `render` ghi |
-| `.tile[data-value=…]` | Màu từng số; trên 2048 dùng màu nền tối mặc định |
-| `@keyframes slide` | Chạy từ vị trí `--dx`, `--dy` về chỗ |
-| `@keyframes pop` | Ô vừa ghép phồng lên rồi về cỡ cũ |
-| `@keyframes appear` | Ô mới phóng to từ 0 |
-| `@keyframes fade` | Màn phủ hiện dần; khi thắng hoặc thua thì chờ 350 ms cho nước cuối chạy xong |
-| `prefers-reduced-motion` | Tắt animation nếu máy bật giảm chuyển động |
-| Hai khối `@media` lớn | Bố cục hai cột khi xoay ngang hoặc màn rộng; màn rộng hiện thêm phần `.wide` |
+| Chỗ                      | Việc                                                                         |
+| ------------------------ | ---------------------------------------------------------------------------- |
+| `[data-status=…]`        | Đổi bố cục theo trạng thái do `render` ghi                                   |
+| `.tile[data-value=…]`    | Màu từng số; trên 2048 dùng màu nền tối mặc định                             |
+| `@keyframes slide`       | Chạy từ vị trí `--dx`, `--dy` về chỗ                                         |
+| `@keyframes pop`         | Ô vừa ghép phồng lên rồi về cỡ cũ                                            |
+| `@keyframes appear`      | Ô mới phóng to từ 0                                                          |
+| `@keyframes fade`        | Màn phủ hiện dần; khi thắng hoặc thua thì chờ 350 ms cho nước cuối chạy xong |
+| `prefers-reduced-motion` | Tắt animation nếu máy bật giảm chuyển động                                   |
+| Hai khối `@media` lớn    | Bố cục hai cột khi xoay ngang hoặc màn rộng; màn rộng hiện thêm phần `.wide` |
 
 `2.5cqw` trong `slide` phải khớp với `gap: 2.5%` của `.board`. Đổi khoảng cách thì đổi cả hai.
 
 ## tests
 
-| File | Kiểm tra |
-|---|---|
-| [grid.test.ts](../tests/grid.test.ts) | Ghép hàng, đi xuống, nước đi vô ích, sinh ô, còn nước đi hay không |
-| [game.test.ts](../tests/game.test.ts) | Tạm dừng, thắng rồi chơi tiếp, không báo thắng lại, thua, ván mới, mỗi ván một lần hoàn tác |
-| [motion.test.ts](../tests/motion.test.ts) | Trượt, ghép, ô mới; đi phải và đi xuống |
+| File                                      | Kiểm tra                                                                                    |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------- |
+| [grid.test.ts](../tests/grid.test.ts)     | Ghép hàng, đi xuống, nước đi vô ích, sinh ô, còn nước đi hay không                          |
+| [game.test.ts](../tests/game.test.ts)     | Tạm dừng, thắng rồi chơi tiếp, không báo thắng lại, thua, ván mới, mỗi ván một lần hoàn tác |
+| [motion.test.ts](../tests/motion.test.ts) | Trượt, ghép, ô mới; đi phải và đi xuống                                                     |
 
 Test dùng cả bàn 2×2 cho gọn, được vì các hàm lấy kích thước từ chính bàn truyền vào. `main.ts` và `sound.ts` chưa có test.

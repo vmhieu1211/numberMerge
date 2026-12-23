@@ -42,7 +42,7 @@ export function spawn(grid: Grid, rng = Math.random): Grid {
     r.flatMap((n, x) => (n === 0 ? [{ x, y }] : [])),
   );
   const cell = empty[Math.floor(rng() * empty.length)];
-  if (!cell) return grid; 
+  if (!cell) return grid;
   const value = rng() < SPAWN_TWO_CHANCE ? 2 : 4;
   return grid.map((r, y) =>
     r.map((n, x) => (x === cell.x && y === cell.y ? value : n)),

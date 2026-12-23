@@ -84,7 +84,7 @@ test('ván mới có 2 ô, điểm 0, không hoàn tác về ván cũ', () => {
     ],
     score: 0,
   };
-  game.dispatch({ type: 'move', dir: 'left' });  
+  game.dispatch({ type: 'move', dir: 'left' });
   game.dispatch({ type: 'restart' });
   const fresh = game.state;
   expect(fresh.grid.flat().filter((n) => n > 0)).toHaveLength(2);
@@ -95,8 +95,15 @@ test('ván mới có 2 ô, điểm 0, không hoàn tác về ván cũ', () => {
 
 test('mỗi ván chỉ hoàn tác được một lần', () => {
   const game = new GameController();
-  game.state = { status: 'playing', grid: [[2, 2], [0, 0]], score: 0 };
-  game.dispatch({ type: 'undo' }); 
+  game.state = {
+    status: 'playing',
+    grid: [
+      [2, 2],
+      [0, 0],
+    ],
+    score: 0,
+  };
+  game.dispatch({ type: 'undo' });
   game.dispatch({ type: 'move', dir: 'left' });
   game.dispatch({ type: 'undo' });
   expect(game.state.score).toBe(0);
@@ -104,5 +111,5 @@ test('mỗi ván chỉ hoàn tác được một lần', () => {
   game.dispatch({ type: 'move', dir: 'left' });
   const after = game.state;
   game.dispatch({ type: 'undo' });
-  expect(game.state).toBe(after);  
+  expect(game.state).toBe(after);
 });

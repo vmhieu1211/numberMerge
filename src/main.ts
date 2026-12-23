@@ -2,9 +2,10 @@ import './style.css';
 import { BOARD_SIZE, MIN_SWIPE, WIN_VALUE } from './config';
 import { GameController } from './game';
 import { getMotions, type Motion } from './motion';
-import { playSound, toggleMuted, type SoundName } from './sound';
-import type { Command, Direction, GameState, Status } from './types';
-import {getTime, resetTimer, setRunning} from './timer';
+import { playSound, isMuted, toggleMuted } from './sound';
+import { soundFor } from './soundFor';
+import type { Command, Direction, Status } from './types';
+import { getTime, resetTimer, setRunning } from './timer';
 
 const time = document.querySelector<HTMLElement>('#time')!;
 const score = document.querySelector<HTMLElement>('#score')!;
@@ -81,8 +82,7 @@ function updateBest(n: number) {
   bestScore = n;
   try {
     localStorage.setItem(BEST_KEY, String(n));
-  } catch {
-  }
+  } catch {}
 }
 
 const steps = Array.from(
@@ -133,22 +133,10 @@ function render(motions: (Motion | undefined)[] = [], dir?: Direction) {
   const view = views[status];
   title.textContent = view.title;
   action.title = view.button;
-  action.ariaLabel = view.button; 
+  action.ariaLabel = view.button;
   action.querySelector('use')!.setAttribute('href', `#i-${view.icon}`);
   action.onclick = () => dispatch(view.cmd);
-  action.focus(); 
-}
-
-function soundFor(
-  before: GameState,
-  after: GameState,
-  cmd: Command,
-): SoundName {
-  if (cmd.type === 'restart') return 'start';
-  if (cmd.type !== 'move') return 'click';
-  if (after.status === 'won') return 'win';
-  if (after.status === 'over') return 'lose';
-  return after.score > before.score ? 'merge' : 'move'; 
+  action.focus();
 }
 
 function dispatch(cmd: Command) {
@@ -159,7 +147,7 @@ function dispatch(cmd: Command) {
     return;
   }
   playSound(soundFor(before, game.state, cmd));
-  if(cmd.type === 'restart') resetTimer();
+  if (cmd.type === 'restart') resetTimer();
   if (cmd.type === 'move')
     render(getMotions(before.grid, game.state.grid, cmd.dir), cmd.dir);
   else if (cmd.type === 'restart')
@@ -170,32 +158,36 @@ function dispatch(cmd: Command) {
 undo.addEventListener('click', () => dispatch({ type: 'undo' }));
 pause.addEventListener('click', () => dispatch({ type: 'pause' }));
 restart.addEventListener('click', () => dispatch({ type: 'restart' }));
-mute.addEventListener('click', () => {
-  const muted = toggleMuted();
-  mute.ariaPressed = String(muted);
+
+function renderMute() {
+  mute.ariaPressed = String(isMuted());
   mute
     .querySelector('use')!
-    .setAttribute('href', muted ? '#i-muted' : '#i-sound');
+    .setAttribute('href', isMuted() ? '#i-muted' : '#i-sound');
+}
+mute.addEventListener('click', () => {
+  toggleMuted();
+  renderMute();
 });
+renderMute();
 
 addEventListener('keydown', (e) => {
   if (e.ctrlKey || e.altKey || e.metaKey) return;
   const cmd: Command | undefined =
     e.key === 'Escape'
       ? { type: game.state.status === 'paused' ? 'resume' : 'pause' }
-      : keys[e.key.length === 1 ? e.key.toLowerCase() : e.key]; 
+      : keys[e.key.length === 1 ? e.key.toLowerCase() : e.key];
   if (!cmd) return;
-  e.preventDefault(); 
+  e.preventDefault();
   dispatch(cmd);
 });
-
 
 let startX = 0;
 let startY = 0;
 board.addEventListener('pointerdown', (e) => {
   startX = e.clientX;
   startY = e.clientY;
-  board.setPointerCapture(e.pointerId); 
+  board.setPointerCapture(e.pointerId);
 });
 board.addEventListener('pointerup', (e) => {
   const dx = e.clientX - startX;
@@ -207,11 +199,13 @@ board.addEventListener('pointerup', (e) => {
 });
 
 board.style.setProperty('--size', String(BOARD_SIZE));
-render(); 
+render();
 
 setInterval(() => (time.textContent = getTime()), 250);
 
 //rời tab = pause
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) dispatch({ type: 'pause' });
+  if (!document.hidden) return;
+  game.dispatch({ type: 'pause' });
+  render();
 });
