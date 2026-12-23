@@ -127,7 +127,7 @@ function render(motions: (Motion | undefined)[] = [], dir?: Direction) {
   undo.disabled = !game.canUndo;
   pause.disabled = status !== 'playing';
 
-  document.body.dataset.status = status; // CSS dựa vào đây để đổi màn
+  document.body.dataset.status = status; 
   screen.hidden = status === 'playing';
   if (status === 'playing') return;
   const view = views[status];

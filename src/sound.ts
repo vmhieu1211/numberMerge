@@ -37,7 +37,6 @@ export function toggleMuted() {
   try {
     localStorage.setItem(MUTED_KEY, muted ? '1' : '0');
   } catch {
-    // không lưu được thì thôi
   }
 }
 
